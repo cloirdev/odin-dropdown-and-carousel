@@ -1,0 +1,141 @@
+:root {
+  --base-clr: #11121a;
+  --line-clr: #42434a;
+  --hover-clr: #222533;
+  --text-clr: #e6e6ef;
+  --secondary-text-clr: #b0b3c1;
+  --accent-clr: #e9a00d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: inherit;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  min-height: 100dvh;
+  background-color: var(--base-clr);
+  color: var(--text-clr);
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+#sidebar {
+  height: 100vh;
+  width: 200px;
+  padding: 5px 1rem;
+  border-right: 1px solid var(--line-clr);
+
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+#sidebar ul {
+  display: grid;
+  gap: 1rem;
+}
+
+#sidebar ul li a {
+  display: flex;
+  gap: 1.2rem;
+}
+
+#sidebar ul li.active {
+  color: var(--accent-clr);
+
+  svg {
+    fill: var(--accent-clr);
+  }
+}
+
+#sidebar svg {
+  flex-shrink: 0;
+  fill: var(--text-clr);
+}
+
+#sidebar ul li a {
+  display: flex;
+  align-items: center;
+}
+
+#sidebar .sub-menu {
+  overflow: hidden;
+  height: 0;
+  transition: height 1s ease-in-out;
+  interpolate-size: allow-keywords;
+}
+
+#sidebar .sub-menu.show {
+  height: auto;
+}
+
+#sidebar .sub-menu a {
+  padding-left: 1rem;
+}
+
+.rotate svg:last-child {
+  transform: rotate(180deg);
+}
+
+.carousel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: 200ms opacity ease-in-out;
+  transition-delay: 200ms;
+}
+
+.slide > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slide[data-active] {
+  opacity: 1;
+  z-index: 1;
+  transition-delay: 0ms;
+}
+
+.carouselbtn {
+  position: absolute;
+  z-index: 2;
+  background: none;
+  border: none;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.carouselbtn:hover,
+.carouselbtn:focus {
+  color: white;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.carouselbtn.prev {
+  left: 1rem;
+}
+
+.carouselbtn.next {
+  right: 1rem;
+}
