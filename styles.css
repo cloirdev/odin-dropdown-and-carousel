@@ -139,3 +139,28 @@ body {
 .carouselbtn.next {
   right: 1rem;
 }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 200ms ease-in-out;
+}
+
+.carousel-dot.active-dot,
+.carousel-dot:hover {
+  background-color: white;
+}
