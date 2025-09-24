@@ -10,6 +10,26 @@ sidebarItems.forEach((item) => {
   });
 });
 
+let carouselInterval;
+
+function startCarousel() {
+  clearInterval(carouselInterval);
+
+  carouselInterval = setInterval(() => {
+    const slides = document
+      .querySelector("[data-carousel]")
+      .querySelector("[data-slides]");
+    const activeSlide = slides.querySelector("[data-active]");
+    let newIndex = [...slides.children].indexOf(activeSlide) + 1;
+    if (newIndex >= slides.children.length) newIndex = 0;
+
+    slides.children[newIndex].dataset.active = true;
+    delete activeSlide.dataset.active;
+  }, 5000);
+}
+
+startCarousel();
+
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
     const offset = button.dataset.carouselButton === "next" ? 1 : -1;
@@ -23,5 +43,7 @@ buttons.forEach((button) => {
 
     slides.children[newIndex].dataset.active = true;
     delete activeSlide.dataset.active;
+
+    startCarousel();
   });
 });
